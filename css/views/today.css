@@ -1,145 +1,319 @@
 /* =========================================================
-   TODAY: Vista de foco diario (usa tokens de base.css)
+   TODAY: Vista "Hoy, a tu ritmo." (usa tokens de base.css)
+   Diseño plano: sin hover que mueva o sombree tarjetas.
+   Medidas tomadas de la captura de Figma a 1440 px.
    ========================================================= */
 
-/* Tarjetas métricas superiores */
-.today-stat {
+/* ---------- Columna principal ---------- */
+.today-main {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 16px 20px;
-  border-radius: 16px;
-  border: none;
+  gap: 24px;
 }
 
-.today-stat__label {
+.today-main > .today-hero,
+.today-main > .today-dark-banner {
+  flex: none;
+}
+
+/* Zona que se desplaza sola (el overflow se activa en escritorio, al final del archivo) */
+.today-scroll-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Edge/IE antiguos */
+}
+
+.today-scroll-area::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Edge */
+}
+
+.today-scroll-area > * {
+  flex: none;
+}
+
+/* ---------- Banner lila superior ---------- */
+.today-hero {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+}
+
+.today-hero__eyebrow {
+  display: block;
+  margin-bottom: 12px;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.today-hero__title {
+  margin: 0 0 12px;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.today-hero__sub {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
   color: var(--muted);
 }
 
-.today-stat__value {
-  margin-top: 6px;
-  font-family: var(--font-head);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--ink);
-}
-
-.today-stat--todo  { background: var(--todo); }
-.today-stat--doing { background: var(--doing); }
-.today-stat--done  { background: var(--done); }
-
-/* Fila de tarea del día */
-.today-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 18px;
-  border-radius: var(--r);
-  border: var(--bw) solid var(--line);
+/* ---------- Tarjeta grande de tarea de hoy ---------- */
+.today-focus-card {
+  padding: 24px;
   background: var(--paper);
-  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  border: var(--bw) solid var(--line);
+  border-radius: 20px;
 }
 
-.today-item:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--accent-soft);
+.today-focus-card__top {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
-/* Botón check circular */
-.today-check {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  background: transparent;
-  color: transparent;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.today-check:hover {
-  background: var(--todo);
-}
-
-.today-item.is-done .today-check {
-  background: var(--done);
-  border-color: #65a30d;
-  color: #365314;
-}
-
-/* Texto de la tarea */
-.today-item__body {
-  flex: 1;
-  min-width: 0;
-}
-
-.today-item__title {
-  margin: 0;
-  font-size: 0.95rem;
+.today-focus-pill {
+  display: inline-flex;
+  align-items: center;
+  min-width: 130px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
   font-weight: 600;
+}
+
+.today-focus-pill--todo  { background: var(--todo);  color: var(--accent); }
+.today-focus-pill--doing { background: var(--doing); color: var(--doing-ink); }
+.today-focus-pill--done  { background: var(--done);  color: var(--lime); }
+
+.today-focus-card__title {
+  margin: 0 0 12px;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
-.today-item.is-done .today-item__title {
+.today-focus-card.is-done .today-focus-card__title {
   text-decoration: line-through;
   color: var(--muted);
 }
 
-.today-item__meta {
+.today-focus-card__meta {
+  margin: 0 0 24px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.today-focus-card__actions {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
-  font-size: 0.78rem;
+}
+
+.today-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.today-detail-link:hover {
+  text-decoration: underline;
+}
+
+/* Botón de completar: discreto, a la derecha de "Ver detalle" */
+.today-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
   color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-/* Badges de estado suaves */
-.today-pill {
-  padding: 2px 10px;
-  border-radius: 8px;
-  font-size: 0.72rem;
-  font-weight: 700;
+.today-toggle-btn:hover {
+  color: var(--accent);
 }
 
-.today-pill--todo  { background: var(--todo);  color: var(--accent); }
-.today-pill--doing { background: var(--doing); color: #9a3412; }
-.today-pill--done  { background: var(--done);  color: #365314; }
-.today-pill--late  { background: var(--late-soft); color: var(--late); }
-
-/* Estado vacío amigable */
-.today-empty {
-  text-align: center;
-  padding: 36px 24px;
-  border-radius: 18px;
-  border: 1px dashed var(--line);
-  background: var(--paper);
+.today-focus-card.is-done .today-toggle-btn {
+  color: var(--lime);
 }
 
-.today-empty img {
-  width: 96px;
-  margin-bottom: 12px;
+/* ---------- Sección "Lo que viene" ---------- */
+.today-upcoming-section {
+  margin-top: 32px; /* 24 del gap + 32 = 56 entre la tarjeta y el título */
 }
 
-.today-empty h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
+.today-upcoming-section:empty {
+  display: none;
+}
+
+.today-section-title {
+  margin: 0 0 14px;
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  margin-bottom: 4px;
 }
 
-.today-empty p {
-  font-size: 0.88rem;
-  color: var(--muted);
+.today-upcoming-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  background: var(--paper);
+  border: var(--bw) solid var(--line);
+  border-radius: 16px;
+}
+
+.today-upcoming-card__title {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.today-upcoming-card__meta {
   margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.today-upcoming-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 165px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.today-upcoming-pill--todo  { background: var(--accent-soft); color: var(--accent); }
+.today-upcoming-pill--doing { background: var(--doing);       color: var(--doing-ink); }
+.today-upcoming-pill--done  { background: var(--done);        color: var(--lime); }
+
+/* ---------- Banner oscuro inferior ---------- */
+.today-dark-banner {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--dark);
+  color: var(--paper);
+}
+
+.today-dark-banner__title {
+  margin: 0 0 8px;
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.today-dark-banner__sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 576px) {
+  .today-upcoming-card {
+    flex-wrap: wrap;
+  }
+
+  .today-upcoming-pill {
+    width: auto;
+    padding: 0 14px;
+    margin-left: auto;
+  }
+}
+
+/* ---------- Página fija en escritorio: solo la lista de tareas hace scroll ---------- */
+.today-scroll-area > .d-none + .today-upcoming-section {
+  margin-top: 0;
+}
+
+@media (min-width: 992px) {
+  /* El viewport no se desplaza */
+  .app-shell:has(.today-view) {
+    height: 100vh;
+    overflow: hidden;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .app-shell:has(.today-view) .app-main {
+    min-height: 0;
+  }
+
+  .app-shell:has(.today-view) .content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .today-view {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .today-view .page-header {
+    flex: none;
+  }
+
+  .today-view .planner-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .today-view .planner-main {
+    min-height: 0;
+  }
+
+  .today-view .planner-aside {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* Única zona con scroll */
+  .today-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+  }
 }

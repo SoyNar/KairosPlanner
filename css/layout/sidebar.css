@@ -1,0 +1,301 @@
+/* =========================================================
+   Menú lateral (escritorio)
+   ========================================================= */
+
+.app-shell > .sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar {
+  width: 240px;
+  flex: none;
+  min-height: 100vh;
+  padding: 22px 18px 16px;
+  background: var(--side);
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ----- Marca Kayros ----- */
+.sidebar-brand {
+  padding: 0 4px;
+}
+
+.sidebar-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-head);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.sidebar-logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+  width: 58%;
+  height: 8px;
+  border-bottom: 3px solid var(--accent-light);
+  border-radius: 0 0 50% 50%;
+}
+
+.sidebar-logo__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--coral);
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.sidebar-logo__sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}
+
+/* ----- Selector de espacio ----- */
+.sidebar-space {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  border: var(--bw) solid var(--line);
+}
+
+.sidebar-space__label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.sidebar-space__btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sidebar-space__btn i {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ----- Navegación ----- */
+.sidebar-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-nav-title {
+  padding: 0 8px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: var(--bw) solid transparent;
+  border-radius: var(--r);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.menu-link i {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.menu-link:hover {
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: transparent;
+}
+
+.menu-link.active {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.22);
+}
+
+.menu-link.active i {
+  color: var(--paper);
+}
+
+.sidebar-badge {
+  margin-left: auto;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-link.active .sidebar-badge {
+  background: var(--paper);
+  color: var(--accent);
+}
+
+/* ----- Categorías ----- */
+.sidebar-cats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-cats__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.sidebar-cats__add {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.sidebar-cats__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sidebar-cats__list li {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cat-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid;
+  margin-right: 12px;
+  flex: none;
+}
+
+.cat-dot--trabajo  { border-color: var(--accent); }
+.cat-dot--clases   { border-color: var(--blue); }
+.cat-dot--estudio  { border-color: var(--lime-ring); }
+.cat-dot--personal { border-color: var(--coral); }
+
+/* ----- Tarjeta oscura inferior ----- */
+.sidebar-promo {
+  margin-top: auto;
+  background: var(--dark);
+  border-radius: 20px;
+  padding: 18px;
+  color: var(--paper);
+}
+
+.sidebar-promo__pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--accent-soft);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.sidebar-promo__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+
+.sidebar-promo__text {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ----- Pie: Configuración y Ayuda ----- */
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: var(--bw) solid var(--line);
+}
+
+.sidebar-footer__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sidebar-footer__link i {
+  font-size: 1rem;
+}
+
+.sidebar-footer__link:hover {
+  color: var(--ink);
+}

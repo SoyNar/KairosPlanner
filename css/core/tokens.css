@@ -1,37 +1,56 @@
 /* ===== Tokens (paleta de la captura) ===== */
+/* ===== Tokens · paleta Kayros (tomada de Figma) ===== */
 :root {
-  --ink: #2A2536;
+  /* Texto y neutros */
+  --ink: #2D243B;
+  --muted: #766D82;
   --paper: #FFFFFF;
-  --sky: #F7F6F2;
-  --side: #EFEBF8;
-  --muted: #8B8795;
+  --sky: #FAF9F6;          /* fondo de página */
+  --side: #EFEAF5;         /* sidebar */
+  --line: #E5DFE9;
 
-  --accent: #6B4FD8;
-  --accent-dark: #5A3FC4;
-  --accent-soft: rgba(107, 79, 216, 0.18);
+  /* Acento morado */
+  --accent: #7245D6;
+  --accent-rgb: 114, 69, 214;
+  --accent-dark: #704DA3;
+  --accent-light: #A88AEA;
+  --accent-soft: #EEE6FA;
 
-  --todo: #ECE8F7;
-  --doing: #FBEDE2;
-  --done: #E6F0DB;
-  --lime: #D6F28A;
-  --dark: #2B2438;
+  /* Estados del tablero */
+  --todo: #EEE6FA;         /* Pendiente */
+  --doing: #FAEDE4;        /* En progreso */
+  --doing-ink: #9B532E;
+  --done: #EDF2DF;         /* Completada */
+  --lime: #526A2C;
+  --lime-soft: #DCEFA5;
+
+  /* Extras */
+  --coral: #F69776;        /* punto del logo, Gimnasio */
+  --pink: #F28D98;
+  --dark: #2D243B;         /* tarjetas oscuras */
+  --late: #9B532E;
+  --late-soft: #FAEDE4;
 
   --hot: var(--accent);
-  --late: #C2452D;
-  --late-soft: #FBE3DC;
-
-  --line: #E6E2EE;
   --bw: 1px;
   --r: 14px;
   --shadow: none;
-  --shadow-lg: 0 8px 24px rgba(42, 37, 54, 0.10);
+  --shadow-lg: 0 8px 24px rgba(45, 36, 59, 0.10);
   --font-head: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --blue: #5B9BD5;
+--lime-ring: #B9D35B;
+--shadow-sm: 0 2px 10px rgba(45, 36, 59, 0.08);
+/* Fondos de columnas del tablero (Figma) */
+--col-pending: #F0EBF8;
+--col-progress: #FAEDE4;
+--col-done: #EDF2DF;
 
-  --bs-primary: #6B4FD8;
-  --bs-primary-rgb: 107, 79, 216;
-  --bs-body-bg: #F7F6F2;
-  --bs-body-color: #2A2536;
-  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bs-border-color: #E6E2EE;
+  /* Bootstrap amarrado a los mismos tokens */
+  --bs-primary: var(--accent);
+  --bs-primary-rgb: var(--accent-rgb);
+  --bs-body-bg: var(--sky);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--font-head);
+  --bs-border-color: var(--line);
   --bs-border-radius: 12px;
 }

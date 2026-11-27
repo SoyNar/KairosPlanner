@@ -15,6 +15,7 @@
   box-shadow: none;
   cursor: grab;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
+  min-width: 0;
 }
 
 .task-card:hover {
@@ -39,7 +40,7 @@
 /* Color por estado (lo usa el badge) */
 .task-card--pending  { --status-color: var(--todo); }
 .task-card--progress { --status-color: var(--doing); }
-.task-card--done     { --status-color: var(--done); }
+.task-card--done { --status-color: var(--lime-soft); }
 
 /* ===== Parte superior: badge + basurero ===== */
 .task-top {
@@ -157,21 +158,21 @@
   color: var(--late);
 }
 
+/* Check de completada: fondo lima claro, símbolo lima oscuro (como Figma) */
 .task-check {
   width: 32px;
   height: 32px;
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: var(--lime);
-  color: var(--dark);
+  background: var(--lime-soft);
+  color: var(--lime);
   font-size: 0.85rem;
 }
 
 .task-card--done .task-title {
   text-decoration: line-through;
   text-decoration-thickness: 2px;
-  opacity: 0.55;
 }
 
 /* ===== Tablero: pie de cada columna ===== */
@@ -185,8 +186,8 @@
   font-weight: 600;
   text-align: left;
 }
-.board-col--progress .board-add { color: #B5532F; }
-.board-col--done .board-add     { color: #3E7A2E; }
+.board-col--progress .board-add { color: var(--doing-ink); }
+.board-col--done .board-add     { color: var(--lime); }
 
 .board-col-foot {
   margin-top: auto;
@@ -199,7 +200,7 @@
   font-size: 0.95rem;
 }
 
-/* ===== Vista móvil: chips de filtro ===== */
+/* ===== Filtros: píldoras suaves (vista móvil) ===== */
 .task-filters {
   display: flex;
   gap: 8px;
@@ -222,7 +223,7 @@
 .task-filter.is-active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--paper);
 }
 
 .task-stack {
@@ -284,25 +285,23 @@
   }
 }
 
-/* ===== Columnas con scroll interno ===== */
 .board-col {
-  max-height: calc(100vh - 220px);
-  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
 }
 
 .board-col-body {
   flex: 1 1 auto;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  align-content: flex-start;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-right: 4px;
-  /* Oculta la barra pero deja el scroll funcionando */
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+}
+
+.board-col-foot {
+  margin-top: auto;
+}
+.board-col-body::-webkit-scrollbar {
+  display: none;
 }
 
 .board-col-body::-webkit-scrollbar {
@@ -314,11 +313,10 @@
   flex-shrink: 0;
 }
 
-.task-card { min-width: 0; }
 .task-card h3,
 .task-card p { overflow-wrap: anywhere; }
 
-/* Botones Tablero / Lista usando tus tokens */
+/* ===== Botones Tablero / Lista ===== */
 .btn-view {
   --bs-btn-padding-x: 0.9rem;
   --bs-btn-padding-y: 0.42rem;
@@ -339,7 +337,7 @@
   --bs-btn-hover-color: var(--paper);
 }
 
-/* Ajuste sutil para los inputs sm de la barra de herramientas */
+/* ===== Barra de herramientas ===== */
 .tasks-search-input {
   width: 210px;
   padding-top: 0.42rem;

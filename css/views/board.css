@@ -11,8 +11,8 @@
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Solo tres columnas cuando el área de contenido es amplia */
-@media (min-width: 1280px) {
+/* Tres columnas cuando el área de contenido es amplia */
+@media (min-width: 1100px) {
   .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -20,16 +20,15 @@
 .board-col {
   display: flex;
   flex-direction: column;
-  min-width: 0;           /* evita que el contenido ensanche la columna */
-  min-height: 420px;
+  min-width: 0;
   padding: 16px;
   border-radius: 18px;
   background: var(--col-color);
 }
 
-.board-col--pending  { --col-color: var(--todo); }
-.board-col--progress { --col-color: var(--doing); }
-.board-col--done     { --col-color: var(--done); }
+.board-col--pending  { --col-color: var(--col-pending); }
+.board-col--progress { --col-color: var(--col-progress); }
+.board-col--done     { --col-color: var(--col-done); }
 
 /* Encabezado: sin losa oscura, solo línea separadora */
 .board-col-header {
@@ -56,7 +55,12 @@
   color: var(--ink);
 }
 
-/* Contador: cuadrito blanco redondeado */
+/* Color del título por estado, como en Figma */
+.board-col--pending  .board-col-title { color: var(--accent); }
+.board-col--progress .board-col-title { color: var(--doing-ink); }
+.board-col--done     .board-col-title { color: var(--lime); }
+
+/* Contador: cuadrito redondeado con el color del estado */
 .board-count {
   min-width: 28px;
   height: 28px;
@@ -70,6 +74,10 @@
   font-size: 0.85rem;
   font-weight: 600;
 }
+
+.board-col--pending  .board-count { background: var(--todo);      color: var(--accent); }
+.board-col--progress .board-count { background: var(--doing);     color: var(--doing-ink); }
+.board-col--done     .board-count { background: var(--lime-soft); color: var(--lime); }
 
 .board-col-body {
   display: grid;
@@ -88,14 +96,12 @@
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--muted);
-}
-
-/* Mascota en los estados vacíos del tablero */
-.board-empty {
   display: grid;
   justify-items: center;
   gap: 8px;
 }
+
+/* Mascota en los estados vacíos del tablero */
 .board-empty .kai { margin-bottom: 4px; }
 
 /* Filtros: píldoras suaves */

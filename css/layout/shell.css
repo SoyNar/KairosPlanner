@@ -1,0 +1,21 @@
+/* =========================================================
+   Estructura general: sidebar + área principal
+   ========================================================= */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.content,
+.app-shell > .content {
+  min-width: 0;
+  padding: 28px 32px 2rem;
+}
