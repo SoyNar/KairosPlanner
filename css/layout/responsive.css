@@ -1,0 +1,79 @@
+/* ----- Escritorio (≥ 992px): la página ocupa la ventana,
+         el contenido crece y .content hace scroll si no cabe ----- */
+@media (min-width: 992px) {
+  .app-shell {
+    height: 100vh;
+  }
+
+  .app-main {
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .app-shell > .sidebar {
+    height: 100vh;
+    padding-bottom: 28px;
+  }
+
+  .content {
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 28px;
+    overflow-y: auto;
+  }
+
+  /* La fila mide lo que mide su contenido, no la ventana.
+     align-items: stretch hace que el panel derecho llegue
+     hasta el fondo de la columna principal. */
+  .planner-grid {
+    grid-template-columns: minmax(0, 1fr) 296px;
+    align-items: stretch;
+  }
+
+  .planner-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  #task-list {
+    flex: none;
+  min-height: 0;
+  }
+
+  #tasks-progress {
+    margin-top: 24px;
+  }
+}
+/* ----- Tablet y móvil (< 992px): panel derecho debajo ----- */
+@media (max-width: 991.98px) {
+  .planner-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ----- Móvil (< 768px): sin sidebar, barra inferior ----- */
+@media (max-width: 767px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-shell > .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .topbar-search,
+  .topbar-date {
+    display: none;
+  }
+
+  /* Espacio abajo para que la barra inferior no tape el contenido */
+  .content,
+  .app-shell > .content {
+    padding: 20px 16px 100px;
+  }
+}

@@ -5,270 +5,237 @@
   color: var(--ink);
 }
 
-.week-eyebrow {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-.week-range {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0.85rem;
-  background: var(--paper);
-  border: var(--bw) solid var(--line);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* ---------- Resumen ---------- */
-.week-summary {
+/* ---------- Tira superior de los 7 días ---------- */
+.week-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.week-stat {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding: 0.85rem 1.25rem;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.6rem;
+  padding: 0.65rem;
   background: var(--paper);
   border: var(--bw) solid var(--line);
+  border-radius: calc(var(--r) + 4px);
+}
+
+.week-strip-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--sky);
+  border: 1px solid transparent;
   border-radius: var(--r);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.week-strip-day:hover {
+  border-color: var(--line);
+  transform: translateY(-1px);
+}
+
+.week-strip-day-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--ink);
 }
 
-.week-stat strong {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.week-stat span {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.week-strip-day-sub {
+  font-size: 0.74rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
-.week-stat--pending { background: var(--todo); border-color: transparent; }
-.week-stat--done    { background: var(--done); border-color: transparent; }
-.week-stat--overdue { background: var(--late-soft); border-color: transparent; }
-.week-stat--overdue strong,
-.week-stat--overdue span { color: var(--late); }
-
-/* ---------- Tablero ---------- */
-.week-board {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 0.9rem;
-  align-items: start;
-  min-width: 0;
-}
-
-@media (min-width: 1400px) {
-  .week-board { grid-template-columns: repeat(7, 1fr); }
-}
-
-.week-day {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  padding: 0.85rem;
-  background: var(--paper);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--r);
-  min-width: 0;
-}
-
-.week-day--past {
-  background: var(--sky);
-}
-
-.week-day--today {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.week-today-flag {
-  position: absolute;
-  top: -10px;
-  right: 12px;
-  padding: 0.1rem 0.6rem;
+/* Día actual / activo (Morado sólido como MIÉ 25) */
+.week-strip-day--today,
+.week-strip-day.is-active {
   background: var(--accent);
   color: #fff;
-  border-radius: 999px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
 }
 
-.week-day-header {
+.week-strip-day--today .week-strip-day-title,
+.week-strip-day.is-active .week-strip-day-title {
+  color: #fff;
+}
+
+.week-strip-day--today .week-strip-day-sub,
+.week-strip-day.is-active .week-strip-day-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Encabezado "Tu agenda" ---------- */
+.week-agenda-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: baseline;
+  margin-bottom: 1rem;
 }
 
-.week-day-name {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.week-agenda-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.week-agenda-meta {
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
-.week-day-number {
-  display: block;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.week-day--today .week-day-number { color: var(--accent); }
-
-.week-day-count {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: var(--sky);
-  color: var(--ink);
-  border-radius: 50%;
-}
-
-/* carga del día */
-.week-load {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-}
-
-.week-load span {
-  height: 6px;
-  background: var(--line);
-  border-radius: 999px;
-}
-
-.week-load span.is-on { background: var(--accent); }
-
-/* ---------- Items compactos ---------- */
-.week-day-list {
+/* ---------- Lista vertical de tarjetas ---------- */
+.week-agenda-list {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  max-height: 20rem;
-  overflow-y: auto;
-  padding: 2px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  gap: 0.75rem;
 }
 
-.week-item {
-  position: relative;
+.week-agenda-card {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.6rem 0.4rem 0.9rem;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
   background: var(--paper);
   border: var(--bw) solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-  transition: transform 0.12s, box-shadow 0.12s;
+  border-radius: calc(var(--r) + 2px);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
-.week-item:hover {
+.week-agenda-card:hover {
   transform: translateY(-1px);
   box-shadow: var(--shadow-lg);
 }
 
-.week-item::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--accent);
-}
-
-.week-item--activity::before { background: var(--doing); }
-.week-item--task::before     { background: var(--accent); }
-.week-item--done::before     { background: var(--done); }
-.week-item--overdue::before  { background: var(--late); }
-
-.week-item--overdue {
-  background: var(--late-soft);
-  border-color: transparent;
-}
-
-.week-item h3 {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--ink);
-}
-
-.week-item--done h3 {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-
-.week-item-time {
-  flex-shrink: 0;
-  padding: 0.05rem 0.4rem;
-  font-size: 0.66rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  background: var(--sky);
-  color: var(--ink);
-  border-radius: 6px;
-}
-
-.week-item-meta {
-  flex-shrink: 0;
-  font-size: 0;
-  color: var(--muted);
-}
-
-.week-item-meta i { font-size: 0.85rem; }
-
-.week-item--overdue .week-item-meta { color: var(--late); }
-.week-item--done .week-item-meta i  { color: var(--done); filter: brightness(0.7); }
-
-/* ---------- Día vacío ---------- */
-.week-empty {
+/* Cuadro de fecha a la izquierda (ej. MIÉ / 25) */
+.week-date-badge {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  padding: 1rem 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted);
-  border: var(--bw) dashed var(--line);
-  border-radius: 10px;
+  justify-content: center;
+  width: 52px;
+  height: 54px;
+  flex-shrink: 0;
+  background: var(--sky);
+  border-radius: 12px;
+  color: var(--ink);
 }
 
-.week-empty i { font-size: 1.4rem; color: var(--accent); }
+.week-date-badge-day {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin-bottom: 3px;
+  color: var(--muted);
+}
+
+.week-date-badge-num {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Variante del badge cuando la tarea es de Hoy */
+.week-agenda-card--today .week-date-badge {
+  background: var(--accent);
+  color: #fff;
+}
+
+.week-agenda-card--today .week-date-badge-day {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Contenido central de la tarea */
+.week-agenda-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.week-agenda-task-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.week-agenda-task-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Píldoras de estado a la derecha */
+.week-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: none;
+  transition: filter 0.15s ease;
+}
+
+.week-status-pill:hover {
+  filter: brightness(0.96);
+}
+
+/* Pendiente (lila suave) */
+.week-status-pill--pending {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* En progreso (durazno / naranja suave) */
+.week-status-pill--progress {
+  background: var(--doing);
+  color: #a85520;
+}
+
+/* Completada (verde menta suave) */
+.week-status-pill--done {
+  background: var(--done);
+  color: #2f6f44;
+}
+
+/* Nota inferior (ej. Domingo 29 · Sin tareas...) */
+.week-rest-note {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+}
 
 /* ---------- Responsive ---------- */
-@media (max-width: 768px) {
-  .week-summary { grid-template-columns: 1fr; }
+@media (max-width: 992px) {
+  .week-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .week-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .week-agenda-card {
+    flex-wrap: wrap;
+  }
+
+  .week-status-pill {
+    margin-left: auto;
+  }
 }

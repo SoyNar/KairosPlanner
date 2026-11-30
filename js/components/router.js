@@ -1,5 +1,5 @@
 import { initTasksPage } from "../pages/task.js";
-import { loadStyle } from "../../js/core/styles.js"; // ajusta la ruta
+import { loadStyle } from "../../js/core/styles.js"; 
 import { initWeekPage } from "../pages/week.js";
 import { setAside } from "../core/aside.js";
 import { initSchedulePage } from "../pages/schedule.js";
@@ -14,16 +14,19 @@ const routes = {
     },
     "#/week": {
         page: "pages/week.html",
+        title: "Mi semana",
         css: ["css/views/week.css","css/views/planner.css"],
         init:initWeekPage
     },
     "#/my-schedule": {
         page: "pages/schedule.html",
+        title: "Mi horario",
         css: ["css/views/schedule.css"],
         init:initSchedulePage
     },
     "#/tasks": {
         page: "pages/tasks.html",
+        title:"Tareas",
         css: ["css/views/tasks.css", "css/views/board.css","css/views/planner.css"],
         init: initTasksPage
     },
@@ -40,16 +43,15 @@ export async function navigate() {
     const content = document.getElementById("content");
     const currentId = ++navigationId;
 
-const titleEl = document.getElementById("topbar-title");
-if (titleEl) titleEl.textContent = route.title ?? "";
-
     if (!route) {
         content.textContent = "Pantalla no encontrada";
         return;
     }
 
+    const titleEl = document.getElementById("topbar-title");
+    if (titleEl) titleEl.textContent = route.title ?? "";
+
     try {
-        // HTML y CSS se descargan en paralelo
         const [res] = await Promise.all([
             fetch(route.page),
             ...(route.css ?? []).map(loadStyle),
@@ -61,12 +63,10 @@ if (titleEl) titleEl.textContent = route.title ?? "";
         }
 
         const html = await res.text();
-
-        // Si el usuario ya navegó a otra ruta mientras cargaba, no pintes esta
         if (currentId !== navigationId) return;
 
         content.innerHTML = html;
-        setAside("");
+        setAside("");          
 
         if (route.init) {
             await route.init();

@@ -1,19 +1,15 @@
-/* schedule.css — "Mi horario" (estética limpia del prototipo) */
+/* schedule.css — "Mi horario" (usa tokens de base.css) */
 
 .sch-page {
   --sch-row: 48px;
   --sch-head: 64px;
   --sch-hours-w: 64px;
-  --sch-border: rgba(26, 26, 26, 0.08);
-}
+  --sch-border: var(--line);
 
-.sch-eyebrow {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  /* "Clases" es azul en Figma y esa gama no está en los tokens: se define solo aquí */
+  --sch-class-bg: #E0F2FE;
+  --sch-class-ink: #075985;
+  --sch-class-line: #0284C7;
 }
 
 /* ---------- Barra superior de fecha y vista ---------- */
@@ -51,7 +47,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  border: 1px solid var(--sch-border);
+  border: var(--bw) solid var(--sch-border);
   background: var(--paper);
   color: var(--ink);
   font-size: 0.85rem;
@@ -78,7 +74,7 @@
   display: inline-flex;
   padding: 3px;
   border-radius: 10px;
-  background: rgba(26, 26, 26, 0.05);
+  background: var(--side);
 }
 
 .sch-toggle-btn {
@@ -92,11 +88,11 @@
 }
 
 .sch-toggle-btn.is-active {
-  background: #23112e;
-  color: #fff;
+  background: var(--dark);
+  color: var(--paper);
 }
 
-/* ---------- Leyenda (Chips suaves sin borde negro) ---------- */
+/* ---------- Leyenda ---------- */
 .sch-legend {
   display: flex;
   flex-wrap: wrap;
@@ -113,16 +109,16 @@
   border-radius: 8px;
 }
 
-.sch-chip--work     { background: var(--todo);  color: #6b21a8; }
-.sch-chip--class    { background: #e0f2fe;      color: #0369a1; }
-.sch-chip--study    { background: var(--done);  color: #3f6212; }
-.sch-chip--personal { background: var(--doing); color: #9a3412; }
+.sch-chip--work     { background: var(--todo);          color: var(--accent); }
+.sch-chip--class    { background: var(--sch-class-bg);  color: var(--sch-class-ink); }
+.sch-chip--study    { background: var(--lime-soft);     color: var(--lime); }
+.sch-chip--personal { background: var(--doing);         color: var(--doing-ink); }
 
-/* ---------- Contenedor del calendario ---------- */
+/* ---------- Contenedor del calendario (zona con scroll en escritorio) ---------- */
 .sch-scroll {
   overflow-x: auto;
   background: var(--paper);
-  border: 1px solid var(--sch-border);
+  border: var(--bw) solid var(--sch-border);
   border-radius: 18px;
 }
 
@@ -133,21 +129,28 @@
   grid-template-rows: var(--sch-head) repeat(16, var(--sch-row));
 }
 
-/* ---------- Encabezados de día ---------- */
+/* ---------- Encabezados de día (quedan fijos arriba al hacer scroll) ---------- */
 .sch-corner {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   grid-row: 1;
   grid-column: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--paper);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--muted);
-  border-bottom: 1px solid var(--sch-border);
+  border-bottom: var(--bw) solid var(--sch-border);
 }
 
 .sch-day-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   grid-row: 1;
   grid-column: calc(var(--day) + 1);
   display: flex;
@@ -155,8 +158,9 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  border-bottom: 1px solid var(--sch-border);
-  border-left: 1px solid var(--sch-border);
+  background: var(--paper);
+  border-bottom: var(--bw) solid var(--sch-border);
+  border-left: var(--bw) solid var(--sch-border);
   color: var(--ink);
   line-height: 1;
 }
@@ -182,7 +186,7 @@
 .sch-day-head--today span { color: var(--accent); }
 .sch-day-head--today strong {
   background: var(--accent);
-  color: #fff;
+  color: var(--paper);
   border-radius: 8px;
 }
 
@@ -196,7 +200,7 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
-  border-top: 1px solid var(--sch-border);
+  border-top: var(--bw) solid var(--sch-border);
 }
 
 /* ---------- Fondo ---------- */
@@ -213,10 +217,10 @@
   pointer-events: none;
 }
 
-.sch-bg > div { border-left: 1px solid var(--sch-border); }
-.sch-bg-today { background: rgba(147, 51, 234, 0.03); }
+.sch-bg > div { border-left: var(--bw) solid var(--sch-border); }
+.sch-bg-today { background: rgba(var(--accent-rgb), 0.05); }
 
-/* ---------- Bloques (Tarjetas con borde izquierdo de color) ---------- */
+/* ---------- Bloques (tarjetas planas con borde izquierdo de color) ---------- */
 .sch-block {
   grid-column: calc(var(--day) + 1);
   grid-row: calc(var(--start) - 4) / calc(var(--end) - 4);
@@ -230,12 +234,6 @@
   border-left: 3.5px solid transparent;
   border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.sch-block:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .sch-block h3 {
@@ -263,28 +261,28 @@
 .sch-block--work {
   background: var(--todo);
   border-left-color: var(--accent);
-  color: #581c87;
+  color: var(--accent-dark);
 }
 
 .sch-block--class {
-  background: #e0f2fe;
-  border-left-color: #0284c7;
-  color: #075985;
+  background: var(--sch-class-bg);
+  border-left-color: var(--sch-class-line);
+  color: var(--sch-class-ink);
 }
 
 .sch-block--study {
-  background: var(--done);
-  border-left-color: #65a30d;
-  color: #365314;
+  background: var(--lime-soft);
+  border-left-color: var(--lime);
+  color: var(--lime);
 }
 
 .sch-block--personal {
   background: var(--doing);
-  border-left-color: #ea580c;
-  color: #7c2d12;
+  border-left-color: var(--coral);
+  color: var(--doing-ink);
 }
 
-/* ---------- Responsive (Conservando tu vista móvil) ---------- */
+/* ---------- Responsive ---------- */
 @media (max-width: 991px) {
   .sch-page { --sch-hours-w: 48px; }
   .sch-hour { font-size: 0.6rem; padding-right: 0.3rem; }
@@ -300,6 +298,7 @@
   .sch-corner, .sch-hour, .sch-bg { display: none; }
 
   .sch-day-head {
+    position: static;
     order: calc(var(--day) * 100);
     flex-direction: row;
     justify-content: flex-start;
@@ -308,7 +307,7 @@
     margin-top: 0.6rem;
     padding: 0.35rem 0.85rem;
     background: var(--paper);
-    border: 1px solid var(--sch-border);
+    border: var(--bw) solid var(--sch-border);
     border-radius: 12px;
   }
   .sch-day-head--today { border-color: var(--accent); }
@@ -326,6 +325,49 @@
   .sch-block span { flex-shrink: 0; font-size: 0.75rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sch-block { transition: none; }
+/* ---------- Escritorio (vista fija): el calendario scrollea solo por dentro ----------
+   Va por selector propio, así funciona aunque .sch-scroll no lleve la clase view-scroll */
+@media (min-width: 992px) {
+  .planner-view--fixed .planner-main > .sch-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* Con ≥ 1200 px los 7 días caben sin scroll horizontal: columnas flexibles y barra oculta */
+@media (min-width: 1200px) {
+  .sch-page { --sch-hours-w: 56px; }
+
+  .sch-grid {
+    grid-template-columns: var(--sch-hours-w) repeat(7, minmax(0, 1fr));
+  }
+
+  .sch-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .sch-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 992–1199 px: los 7 días no caben a tamaño legible, se deja scroll horizontal con barra fina visible */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .sch-page .sch-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .sch-page .sch-scroll::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+    height: 6px;
+  }
+
+  .sch-page .sch-scroll::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 3px;
+  }
 }

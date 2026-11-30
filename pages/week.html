@@ -1,13 +1,11 @@
 <!-- week.html -->
 <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
   <div>
-    <span class="page-eyebrow">MI PLANEADOR</span>
+    <span class="page-eyebrow">HAZ ESPACIO PARA LO QUE IMPORTA</span>
     <h1 class="page-title m-0">Mi semana</h1>
-    <p class="page-subtitle mb-0">Todo lo que tienes pendiente, día por día.</p>
-    <span class="week-range mt-2">
-      <i class="bi bi-calendar3"></i>
-      23 – 29 de noviembre
-    </span>
+    <p class="page-subtitle mb-0">
+      <span id="week-range">23 – 29 de noviembre de 2026</span> · Una mirada a tus próximos días.
+    </p>
   </div>
 
   <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#task-modal">
@@ -17,23 +15,21 @@
 
 <div class="planner-grid">
   <section class="planner-main">
-    <div class="week-summary mb-4">
-      <article class="week-stat week-stat--pending">
-        <strong>00</strong>
-        <span>Pendientes</span>
-      </article>
-      <article class="week-stat week-stat--done">
-        <strong>00</strong>
-        <span>Completadas</span>
-      </article>
-      <article class="week-stat week-stat--overdue">
-        <strong>00</strong>
-        <span>Vencidas</span>
-      </article>
+    <!-- Tira horizontal de días (LUN 23 - DOM 29) -->
+    <div class="week-strip mb-4" id="week-strip" role="tablist" aria-label="Días de la semana"></div>
+
+    <!-- Encabezado de Tu agenda -->
+    <div class="week-agenda-header">
+      <h2 class="week-agenda-title">Tu agenda</h2>
+      <span class="week-agenda-meta" id="week-agenda-meta">0 tareas · 0 completadas</span>
     </div>
 
-    <div class="week-board"></div>
+    <!-- Lista vertical de tareas -->
+    <div class="week-agenda-list" id="week-agenda-list"></div>
+
+    <!-- Nota inferior para días libres (ej. Domingo) -->
+    <p class="week-rest-note mt-3 mb-0" id="week-rest-note"></p>
   </section>
 
-  <aside class="planner-aside" id="planner-aside" aria-label="Panel de Kayos"></aside>
+  <aside class="planner-aside" id="planner-aside" aria-label="Panel de Kayros"></aside>
 </div>

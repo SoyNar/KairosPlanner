@@ -1,12 +1,17 @@
+// js/pages/today.js
 import { escapeHTML } from "../../utils/html.js";
 import { setAside } from "../core/aside.js";
 import { renderTodayAside } from "./renderAside/renderTodayAside.js";
-import { progressOf, renderProgressCard } from "../components/shared/progressCard.js";
 import { getTasks, updateTask } from "../api/tasks.js";
+import { getUpcomingTasks, renderUpcomingTasks } from "../../js/components/shared/upcomingTask.js";
 
 const STORAGE_KEY = "kayros_tasks";
 let allTasks = [];
-let activeFilter = "all";
+
+const MONTH_SHORT = [
+  "ene", "feb", "mar", "abr", "may", "jun",
+  "jul", "ago", "sep", "oct", "nov", "dic"
+];
 
 function getLocalTodayISO() {
   const now = new Date();
@@ -16,13 +21,35 @@ function getLocalTodayISO() {
   return `${y}-${m}-${d}`;
 }
 
-function formatHeaderDate() {
+function getTomorrowISO() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function formatSubtitleDate() {
   const text = new Intl.DateTimeFormat("es-CO", {
     weekday: "long",
     day: "numeric",
     month: "long",
   }).format(new Date());
-  return `TU FOCO DE HOY · ${text.toUpperCase()}`;
+  const capitalized = text.charAt(0).toUpperCase() + text.slice(1);
+  return `${capitalized} · Empieza por lo que importa.`;
+}
+
+function formatShortDate(iso, todayISO, tomorrowISO) {
+  if (!iso) return "";
+  const clean = iso.slice(0, 10);
+  const [, mStr, dStr] = clean.split("-");
+  const dayNum = Number(dStr);
+  const monthLabel = MONTH_SHORT[Number(mStr) - 1] ?? "";
+
+  if (clean === todayISO) return `Hoy, ${dayNum} ${monthLabel}`;
+  if (clean === tomorrowISO) return `Mañana, ${dayNum} ${monthLabel}`;
+  return `${dayNum} ${monthLabel}`;
 }
 
 function getFallbackTasks() {
@@ -37,34 +64,22 @@ function getFallbackTasks() {
   }
 
   const today = getLocalTodayISO();
+  const tomorrow = getTomorrowISO();
   const mockTasks = [
     {
       id: "1",
-      name: "Terminar diseño de vistas en Kayros Planner",
-      status: "En progreso",
+      name: "Preparar resumen de Cálculo I",
+      status: "Pendiente",
+      priority: "Prioridad normal",
       dueDate: today,
-      assignee: "Narciris Mena",
+      assignee: "Yo",
     },
     {
       id: "2",
-      name: "Repasar ejercicios de Cálculo Diferencial",
-      status: "Pendiente",
-      dueDate: today,
-      assignee: "Narciris Mena",
-    },
-    {
-      id: "3",
-      name: "Revisar estructura de endpoints REST",
-      status: "Pendiente",
-      dueDate: today,
-      assignee: "Narciris Mena",
-    },
-    {
-      id: "4",
-      name: "Configurar ilustración de Kayos en el aside",
-      status: "Completada",
-      dueDate: today,
-      assignee: "Narciris Mena",
+      name: "narcisi Mena",
+      status: "En progreso",
+      dueDate: tomorrow,
+      assignee: "nariris mena",
     },
   ];
 
@@ -74,91 +89,100 @@ function getFallbackTasks() {
 
 function renderToday() {
   const todayISO = getLocalTodayISO();
+  const tomorrowISO = getTomorrowISO();
 
-  // Tareas cuya fecha es hoy
+  const subtitleEl = document.getElementById("today-subtitle");
+  if (subtitleEl) subtitleEl.textContent = formatSubtitleDate();
+
   const todayTasks = allTasks.filter((t) => (t.dueDate ?? "").slice(0, 10) === todayISO);
-
-  // Tareas vencidas sin completar (para el aviso de Kayos)
+  const upcomingTasks = getUpcomingTasks(allTasks, todayISO);
   const overdueCount = allTasks.filter(
     (t) => t.dueDate && t.dueDate.slice(0, 10) < todayISO && t.status !== "Completada"
   ).length;
+  const doneCount = todayTasks.filter((t) => t.status === "Completada").length;
 
-  // Contadores por estado
-  const todoCount  = todayTasks.filter((t) => t.status === "Pendiente").length;
-  const doingCount = todayTasks.filter((t) => t.status === "En progreso").length;
-  const doneCount  = todayTasks.filter((t) => t.status === "Completada").length;
+  // 1. Banner lila superior ("Estás libre hoy" o contador de hoy)
+  const heroTitle = document.getElementById("today-hero-title");
+  const heroSub = document.getElementById("today-hero-sub");
 
-  const dateLabel = document.getElementById("today-date-label");
-  if (dateLabel) dateLabel.textContent = formatHeaderDate();
-
-  document.getElementById("stat-today-todo").textContent  = todoCount;
-  document.getElementById("stat-today-doing").textContent = doingCount;
-  document.getElementById("stat-today-done").textContent  = doneCount;
-  document.getElementById("today-count").textContent =
-    `${todayTasks.length} ${todayTasks.length === 1 ? "tarea" : "tareas"} para hoy`;
-
-  // Filtro activo (Todas / Pendiente / En progreso / Completada)
-  const visibleTasks = activeFilter === "all"
-    ? todayTasks
-    : todayTasks.filter((t) => t.status === activeFilter);
-
-  const listEl = document.getElementById("today-task-list");
-
-  if (visibleTasks.length === 0) {
-    listEl.innerHTML = `
-      <div class="today-empty">
-        <img src="./assets/img/kayos.svg" alt="" />
-        <h3>Todo despejado por aquí</h3>
-        <p>No tienes tareas en esta vista para hoy. Aprovecha para respirar o crear una nueva.</p>
-      </div>`;
+  if (todayTasks.length === 0) {
+    if (heroTitle) heroTitle.textContent = "Estás libre hoy";
+    if (heroSub) {
+      heroSub.textContent =
+        "No tienes tareas programadas para hoy. Disfruta tu tiempo o adelanta algo a tu ritmo.";
+    }
   } else {
-    listEl.innerHTML = visibleTasks.map((task) => {
-      const isDone = task.status === "Completada";
-      const pillClass =
-        task.status === "Completada" ? "today-pill--done" :
-        task.status === "En progreso" ? "today-pill--doing" : "today-pill--todo";
+    if (heroTitle) {
+      heroTitle.textContent =
+        todayTasks.length === 1
+          ? "Tienes una tarea para hoy"
+          : `Tienes ${todayTasks.length} tareas para hoy`;
+    }
+    if (heroSub) {
+      heroSub.textContent = "Tu siguiente paso ya tiene su espacio. Empieza cuando quieras.";
+    }
+  }
 
-      return `
-        <article class="today-item ${isDone ? "is-done" : ""}" data-id="${escapeHTML(String(task.id))}">
-          <button
-            type="button"
-            class="today-check"
-            data-action="toggle-done"
-            aria-label="Marcar como completada"
-          >
-            <i class="bi bi-check-lg"></i>
-          </button>
+  // 2. Tarjetas de tareas de hoy
+  const listEl = document.getElementById("today-task-list");
+  if (listEl) {
+    if (todayTasks.length === 0) {
+      listEl.innerHTML = "";
+      listEl.classList.add("d-none");
+    } else {
+      listEl.classList.remove("d-none");
+      listEl.innerHTML = todayTasks.map((task) => {
+        const isDone = task.status === "Completada";
+        const pillClass =
+          task.status === "Completada" ? "today-focus-pill--done" :
+          task.status === "En progreso" ? "today-focus-pill--doing" : "today-focus-pill--todo";
 
-          <div class="today-item__body">
-            <h3 class="today-item__title">${escapeHTML(task.name)}</h3>
-            <div class="today-item__meta">
-              <span class="today-pill ${pillClass}">${escapeHTML(task.status)}</span>
-              ${task.assignee ? `<span><i class="bi bi-person"></i> ${escapeHTML(task.assignee)}</span>` : ""}
-              <span><i class="bi bi-clock"></i> Vence hoy</span>
+        const assignee = task.assignee || "Yo";
+        const dateText = formatShortDate(task.dueDate, todayISO, tomorrowISO);
+        const priority = task.priority || "Prioridad normal";
+
+        return `
+          <article class="today-focus-card ${isDone ? "is-done" : ""}" data-id="${escapeHTML(String(task.id))}">
+            <div class="today-focus-card__top">
+              <span class="today-focus-pill ${pillClass}">${escapeHTML(task.status || "Pendiente")}</span>
             </div>
-          </div>
 
-          <a href="#/tasks" class="btn btn-sm btn-outline-secondary" aria-label="Ver en tablero">
-            <i class="bi bi-arrow-up-right"></i>
-          </a>
-        </article>`;
-    }).join("");
+            <h3 class="today-focus-card__title">${escapeHTML(task.name)}</h3>
+            <p class="today-focus-card__meta">
+              ${escapeHTML(assignee)} · ${escapeHTML(dateText)} · ${escapeHTML(priority)}
+            </p>
+
+            <div class="today-focus-card__actions">
+              <a href="#/tasks" class="today-detail-link">
+                Ver detalle de la tarea <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <button type="button" class="today-toggle-btn" data-action="toggle-done">
+                <i class="bi ${isDone ? "bi-check-circle-fill" : "bi-circle"}"></i>
+                ${isDone ? "Completada" : "Marcar completada"}
+              </button>
+            </div>
+          </article>`;
+      }).join("");
+    }
   }
 
-  // Franja oscura de progreso del día
-  const progressEl = document.getElementById("today-progress");
-  if (progressEl) {
-    progressEl.innerHTML = `
-      ${renderProgressCard(progressOf(todayTasks))}
-      <p class="planner-footnote">Tu avance del día en tiempo real.</p>`;
+  // 3. Renderizar componente "Lo que viene"
+  const upcomingContainer = document.getElementById("today-upcoming");
+  if (upcomingContainer) {
+    upcomingContainer.innerHTML = renderUpcomingTasks({
+      tasks: allTasks,
+      todayISO,
+      tomorrowISO,
+      limit: 3,
+    });
   }
 
-  // Siguiente tarea recomendada (prioriza En progreso, luego Pendiente)
+  // 4. Siguiente tarea recomendada y panel de Kayos
   const nextTask = todayTasks.find((t) => t.status === "En progreso")
                 ?? todayTasks.find((t) => t.status === "Pendiente")
+                ?? upcomingTasks[0]
                 ?? null;
 
-  // Cargar el panel derecho de Kayos usando setAside
   setAside(
     renderTodayAside({
       total: todayTasks.length,
@@ -170,18 +194,6 @@ function renderToday() {
 }
 
 function bindTodayEvents() {
-  // Botones de filtro rápido
-  document.querySelectorAll("[data-today-filter]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeFilter = btn.dataset.todayFilter;
-      document.querySelectorAll("[data-today-filter]").forEach((b) =>
-        b.classList.toggle("is-active", b === btn)
-      );
-      renderToday();
-    });
-  });
-
-  // Marcar / desmarcar tarea como completada
   const listEl = document.getElementById("today-task-list");
   listEl?.addEventListener("click", async (e) => {
     const toggleBtn = e.target.closest('[data-action="toggle-done"]');
@@ -206,8 +218,6 @@ function bindTodayEvents() {
 }
 
 export async function initTodayPage() {
-  activeFilter = "all";
-
   try {
     const apiTasks = await getTasks();
     allTasks = Array.isArray(apiTasks) && apiTasks.length > 0 ? apiTasks : getFallbackTasks();

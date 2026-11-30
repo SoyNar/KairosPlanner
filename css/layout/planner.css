@@ -1,0 +1,36 @@
+/* =========================================================
+   Planeador: contenido principal + panel derecho
+   ========================================================= */
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: 24px;
+  align-items: start;
+  min-width: 0;
+}
+
+.planner-main,
+.planner-aside {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Barra de progreso separada del tablero */
+#tasks-progress {
+  margin-top: 24px;
+}
+
+#tasks-progress:empty {
+  display: none;
+}
+
+/* Zonas con scroll sin barra visible */
+.view-scroll {
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Edge / IE antiguos */
+}
+
+.view-scroll::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Edge */
+}
